@@ -1,31 +1,18 @@
-const searches = [
-    "Java",
-    "JavaScript",
-    "Python",
-    "React",
-    "Node.js",
-    "MongoDB",
-    "Java Tutorial",
-    "Java Interview Questions",
-    "Java Spring Boot"
-];
-
 const input = document.getElementById("search-input");
 const suggestions = document.getElementById("suggestions");
 
-input.addEventListener("input", () => {
+input.addEventListener("input", async () => {
 
-    const value = input.value.toLowerCase();
+    const value = input.value.trim();
 
     suggestions.innerHTML = "";
 
-    if (value === "") return;
+    if (!value) return;
 
-    const filtered = searches.filter(item =>
-        item.toLowerCase().startsWith(value)
-    );
+    const response = await fetch(`/suggest?q=${value}`);
+    const data = await response.json();
 
-    filtered.forEach(item => {
+    data.forEach(item => {
 
         const li = document.createElement("li");
         li.textContent = item;

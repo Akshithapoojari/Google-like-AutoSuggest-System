@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>AutoSuggest System</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google-like AutoSuggest System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
+
         <h1>AutoSuggest Search</h1>
 
         <input
             type="text"
             id="search-input"
             placeholder="Search here..."
+            autocomplete="off"
         >
 
         <ul id="suggestions"></ul>
+
     </div>
 
     <script src="script.js"></script>
